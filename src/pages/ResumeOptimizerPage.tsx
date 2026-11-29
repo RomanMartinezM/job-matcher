@@ -16,13 +16,14 @@ export function ResumeOptimizerPage() {
     selectedJob?.skills.filter((skill) => !candidateSkills.has(skill)) ?? []
   const originalSummary = "Backend engineer with experience building Python APIs, working with PostgreSQL, and improving service reliability."
   const suggestedSummary = "Backend engineer building Python APIs and PostgreSQL services with a focus on reliability."
+  const originalExperience = "Worked on APIs for the billing team."
+  const suggestedExperience = "Built and maintained APIs supporting the billing team."
   const [summary, setSummary] = useState(originalSummary)  
   const [summarySuggestionStatus, setSummarySuggestionStatus] = useState<"pending" | "accepted" | "rejected">("pending")
-  const originalExperience = "Worked on APIs for the billing team."
-  const suggestedExperience =
-    "Built and maintained APIs supporting the billing team."
   const [experienceBullet, setExperienceBullet] = useState(originalExperience)
   const [experienceSuggestionStatus, setExperienceSuggestionStatus] = useState<"pending" | "accepted" | "rejected">("pending")
+  const [editedSuggestedSummary, setEditedSuggestedSummary] = useState(suggestedSummary)
+  const [editedSuggestedExperience, setEditedSuggestedExperience] = useState(suggestedExperience)
   const acceptedSuggestions = [
     summarySuggestionStatus,
     experienceSuggestionStatus,
@@ -90,7 +91,7 @@ export function ResumeOptimizerPage() {
             <p className="mt-2 text-2xl font-semibold text-teal-300">{improvementScore} / 100</p>
 
             <div
-              aria-label="Improvement score: 76 out of 100"
+              aria-label={`Improvement score: ${improvementScore} out of 100`}
               className="my-2 h-2 overflow-hidden rounded-full bg-[#232936]"
               role="img"
             >
@@ -117,16 +118,20 @@ export function ResumeOptimizerPage() {
                 working with PostgreSQL, and improving service reliability.
               </p>
 
-              <p className="mt-2 text-sm leading-relaxed">
-                Suggested: Backend engineer building Python APIs and PostgreSQL services
-                with a focus on reliability.
-              </p>
+              <label className="mt-2 grid gap-2 text-sm">
+                Suggested wording (editable)
+                <textarea
+                  className="min-h-24 resize-y rounded-[10px] border border-[#292F3A] bg-[#101319] px-3 py-2 text-[#F5F7FA] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-300"
+                  onChange={(event) => setEditedSuggestedSummary(event.target.value)}
+                  value={editedSuggestedSummary}
+                />
+              </label>
 
               {summarySuggestionStatus === "pending" ? (
                 <div className="mt-3 flex flex-wrap gap-2">
                   <Button
                     onClick={() => {
-                      setSummary(suggestedSummary)
+                      setSummary(editedSuggestedSummary)
                       setSummarySuggestionStatus("accepted")
                     }}
                     size="sm"
@@ -159,15 +164,22 @@ export function ResumeOptimizerPage() {
               <p className="mt-3 text-sm text-[#A1A9B8]">
                 Original: {originalExperience}
               </p>
-              <p className="mt-2 text-sm leading-relaxed">
-                Suggested: {suggestedExperience}
-              </p>
+              <label className="mt-2 grid gap-2 text-sm">
+                Suggested wording (editable)
+                <textarea
+                  className="min-h-24 resize-y rounded-[10px] border border-[#292F3A] bg-[#101319] px-3 py-2 text-[#F5F7FA] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-300"
+                  onChange={(event) =>
+                    setEditedSuggestedExperience(event.target.value)
+                  }
+                  value={editedSuggestedExperience}
+                />
+              </label>
 
               {experienceSuggestionStatus === "pending" ? (
                 <div className="mt-3 flex flex-wrap gap-2">
                   <Button
                     onClick={() => {
-                      setExperienceBullet(suggestedExperience)
+                      setExperienceBullet(editedSuggestedExperience)
                       setExperienceSuggestionStatus("accepted")
                     }}
                     size="sm"
